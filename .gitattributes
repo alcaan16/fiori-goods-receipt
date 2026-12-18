@@ -1,0 +1,3 @@
+# fiori-goods-receipt · .gitattributes V1.0
+# Los archivos de abapGit se guardan tal cual (BOM y finales de linea incluidos)
+p1-rap/src/** -text

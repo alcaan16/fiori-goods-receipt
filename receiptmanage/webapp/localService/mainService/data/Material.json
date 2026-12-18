@@ -1,0 +1,50 @@
+[
+  {
+    "MaterialId": "MAT001",
+    "MaterialName": "Pollo entero fresco",
+    "BaseUnit": "ST",
+    "WeightUnit": "KG",
+    "IsCatchWeight": true,
+    "IsBatchManaged": true,
+    "ShelfLifeDays": 8,
+    "MinShelfLifePct": "60.00",
+    "WeightPerUnitMin": "1.100",
+    "WeightPerUnitMax": "1.900"
+  },
+  {
+    "MaterialId": "MAT002",
+    "MaterialName": "Pechuga de pavo fresca",
+    "BaseUnit": "ST",
+    "WeightUnit": "KG",
+    "IsCatchWeight": true,
+    "IsBatchManaged": true,
+    "ShelfLifeDays": 10,
+    "MinShelfLifePct": "60.00",
+    "WeightPerUnitMin": "2.000",
+    "WeightPerUnitMax": "3.200"
+  },
+  {
+    "MaterialId": "MAT003",
+    "MaterialName": "Panceta de cerdo",
+    "BaseUnit": "ST",
+    "WeightUnit": "KG",
+    "IsCatchWeight": true,
+    "IsBatchManaged": true,
+    "ShelfLifeDays": 12,
+    "MinShelfLifePct": "55.00",
+    "WeightPerUnitMin": "3.500",
+    "WeightPerUnitMax": "5.500"
+  },
+  {
+    "MaterialId": "MAT004",
+    "MaterialName": "Bandeja muslo de pollo 1 kg",
+    "BaseUnit": "ST",
+    "WeightUnit": "KG",
+    "IsCatchWeight": false,
+    "IsBatchManaged": true,
+    "ShelfLifeDays": 7,
+    "MinShelfLifePct": "70.00",
+    "WeightPerUnitMin": "1.000",
+    "WeightPerUnitMax": "1.000"
+  }
+]

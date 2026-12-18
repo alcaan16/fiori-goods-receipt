@@ -1,0 +1,112 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Entrada de mercancía',
+    typeNamePlural: 'Entradas de mercancía',
+    title:       { type: #STANDARD, value: 'ReceiptNumber' },
+    description: { type: #STANDARD, value: 'SupplierName' }
+  },
+  presentationVariant: [ {
+    sortOrder:      [ { by: 'ReceiptNumber', direction: #DESC } ],
+    visualizations: [ { type: #AS_LINEITEM } ]
+  } ]
+}
+annotate entity ZC_GRReceiptTP with
+{
+  @UI.facet: [
+    { id: 'HeaderStatus',   purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'OverallStatus',  position: 10 },
+    { id: 'HeaderQuantity', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'TotalQuantity',  position: 20 },
+    { id: 'HeaderWeight',   purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'TotalWeight',    position: 30 },
+    { id: 'HeaderPerPiece', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'WeightPerPiece', position: 40 },
+    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Datos generales', position: 10 },
+    { id: 'Items',   purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+      label: 'Posiciones', position: 20, targetElement: '_Item' }
+  ]
+
+  @UI.hidden: true
+  ReceiptUuid;
+
+  @UI: { lineItem:       [ { position: 10, label: 'Nº entrada' },
+                           { type: #FOR_ACTION, dataAction: 'postReceipt',
+                             label: 'Registrar entrada' } ],
+         identification: [ { position: 10, label: 'Nº entrada' },
+                           { type: #FOR_ACTION, dataAction: 'postReceipt',
+                             label: 'Registrar entrada' } ],
+         selectionField: [ { position: 10 } ] }
+  ReceiptNumber;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Proveedor' } ],
+         identification: [ { position: 20, label: 'Proveedor' } ],
+         selectionField: [ { position: 20 } ] }
+  SupplierId;
+
+  @UI.hidden: true
+  SupplierName;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Albarán' } ],
+         identification: [ { position: 30, label: 'Albarán' } ],
+         selectionField: [ { position: 30 } ] }
+  DeliveryNote;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Fecha de recepción' } ],
+         identification: [ { position: 40, label: 'Fecha de recepción' } ],
+         selectionField: [ { position: 40 } ] }
+  ReceiptDate;
+
+  @UI: { identification: [ { position: 50, label: 'Centro' } ] }
+  PlantId;
+
+  @UI: { lineItem:        [ { position: 60, label: 'Estado',
+                              criticality: 'OverallStatusCriticality' } ],
+         identification:  [ { position: 60, label: 'Estado',
+                              criticality: 'OverallStatusCriticality' } ],
+         dataPoint:       { qualifier: 'OverallStatus', title: 'Estado',
+                            criticality: 'OverallStatusCriticality' },
+         textArrangement: #TEXT_ONLY }
+  OverallStatus;
+
+  @UI.hidden: true
+  OverallStatusText;
+
+  @UI.hidden: true
+  OverallStatusCriticality;
+
+  @UI: { lineItem:       [ { position: 70, label: 'Total unidades' } ],
+         identification: [ { position: 70, label: 'Total unidades' } ],
+         dataPoint:      { qualifier: 'TotalQuantity', title: 'Total unidades' } }
+  TotalQuantity;
+
+  @UI: { lineItem:       [ { position: 75, label: 'Un.' } ],
+         identification: [ { position: 75, label: 'Unidad base' } ] }
+  TotalUnit;
+
+  @UI: { lineItem:       [ { position: 80, label: 'Peso total' } ],
+         identification: [ { position: 80, label: 'Peso total' } ],
+         dataPoint:      { qualifier: 'TotalWeight', title: 'Peso total' } }
+  TotalWeight;
+
+  @UI: { lineItem:       [ { position: 85, label: 'Un.' } ],
+         identification: [ { position: 85, label: 'Unidad de peso' } ] }
+  WeightUnit;
+
+  @UI: { identification: [ { position: 90, label: 'Peso medio por pieza' } ],
+         dataPoint:      { qualifier: 'WeightPerPiece', title: 'Peso medio por pieza' } }
+  WeightPerPiece;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

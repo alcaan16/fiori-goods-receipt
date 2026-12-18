@@ -1,0 +1,14 @@
+{
+  "name": "fiori-goods-receipt-tools",
+  "version": "1.0.0",
+  "description": "Utilidades: conexion a P1, datos del simulador y capturas del README",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer-core": "23.11.1"
+  },
+  "scripts": {
+    "capturas": "node capturas.mjs"
+  }
+}

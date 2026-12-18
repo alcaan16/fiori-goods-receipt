@@ -1,0 +1,126 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Posición',
+    typeNamePlural: 'Posiciones',
+    title:       { type: #STANDARD, value: 'ItemNumber' },
+    description: { type: #STANDARD, value: 'MaterialName' }
+  }
+}
+annotate entity ZC_GRItemTP with
+{
+  // Albaran frente a bascula: la doble unidad de Catch Weight, unidades y
+  // kilos, esperados y recibidos, lado a lado.
+  @UI.facet: [
+    { id: 'HeaderStatus',    purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'ItemStatus',   position: 10 },
+    { id: 'HeaderDeviation', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'DeviationPct', position: 20 },
+    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Datos de la posición', position: 10 },
+    { id: 'Quantities', purpose: #STANDARD, type: #COLLECTION,
+      label: 'Cantidades', position: 20 },
+    { id: 'DeliveryNote', parentId: 'Quantities', purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE, targetQualifier: 'DeliveryNote',
+      label: 'Albarán', position: 10 },
+    { id: 'Scale', parentId: 'Quantities', purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE, targetQualifier: 'Scale',
+      label: 'Báscula', position: 20 },
+    { id: 'Deviation', parentId: 'Quantities', purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE, targetQualifier: 'Deviation',
+      label: 'Desviación', position: 30 },
+    { id: 'Batches', purpose: #STANDARD, type: #PRESENTATIONVARIANT_REFERENCE,
+      targetElement: '_Batch', targetQualifier: 'ByExpiry',
+      label: 'Lotes', position: 30 }
+  ]
+
+  @UI.hidden: true
+  ItemUuid;
+  @UI.hidden: true
+  ReceiptUuid;
+
+  @UI: { lineItem:       [ { position: 10, label: 'Pos.' },
+                           { type: #FOR_ACTION, dataAction: 'acceptDeviation',
+                             label: 'Aceptar desviación' } ],
+         identification: [ { position: 10, label: 'Posición' },
+                           { type: #FOR_ACTION, dataAction: 'acceptDeviation',
+                             label: 'Aceptar desviación' } ] }
+  ItemNumber;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Material' } ],
+         identification: [ { position: 20, label: 'Material' } ] }
+  MaterialId;
+
+  @UI.hidden: true
+  MaterialName;
+
+  @UI.hidden: true
+  WeightPerUnitMin;
+
+  @UI.hidden: true
+  WeightPerUnitMax;
+
+  @UI: { fieldGroup: [ { qualifier: 'DeliveryNote', position: 10, label: 'Unidades' } ] }
+  QtyExpected;
+
+  @UI: { fieldGroup: [ { qualifier: 'DeliveryNote', position: 20, label: 'Peso' } ] }
+  WeightExpected;
+
+  @UI: { lineItem:   [ { position: 30, label: 'Uds. recibidas' } ],
+         fieldGroup: [ { qualifier: 'Scale', position: 10, label: 'Unidades' } ] }
+  QtyReceived;
+
+  @UI: { lineItem:   [ { position: 40, label: 'Peso recibido' } ],
+         fieldGroup: [ { qualifier: 'Scale', position: 20, label: 'Peso' } ] }
+  WeightReceived;
+
+  @UI: { lineItem:       [ { position: 35, label: 'Un.' } ],
+         identification: [ { position: 30, label: 'Unidad base' } ] }
+  BaseUnit;
+
+  @UI: { lineItem:       [ { position: 45, label: 'Un.' } ],
+         identification: [ { position: 40, label: 'Unidad de peso' } ] }
+  WeightUnit;
+
+  @UI: { fieldGroup: [ { qualifier: 'Deviation', position: 10, label: 'Unidades' } ] }
+  QtyDeviation;
+
+  @UI: { fieldGroup: [ { qualifier: 'Deviation', position: 20, label: 'Peso' } ] }
+  WeightDeviation;
+
+  @UI: { lineItem:   [ { position: 50, label: 'Desviación %',
+                         criticality: 'ItemStatusCriticality' } ],
+         fieldGroup: [ { qualifier: 'Deviation', position: 30, label: '%',
+                         criticality: 'ItemStatusCriticality' } ],
+         dataPoint:  { qualifier: 'DeviationPct', title: 'Desviación %',
+                       criticality: 'ItemStatusCriticality' } }
+  DeviationPct;
+
+  @UI: { fieldGroup: [ { qualifier: 'Deviation', position: 40, label: 'Motivo' } ] }
+  DeviationReason;
+
+  @UI.hidden: true
+  DeviationReasonText;
+
+  @UI: { fieldGroup: [ { qualifier: 'Deviation', position: 50, label: 'Observación' } ] }
+  DeviationNote;
+
+  @UI: { lineItem:        [ { position: 60, label: 'Estado',
+                              criticality: 'ItemStatusCriticality' } ],
+         identification:  [ { position: 50, label: 'Estado',
+                              criticality: 'ItemStatusCriticality' } ],
+         dataPoint:       { qualifier: 'ItemStatus', title: 'Estado',
+                            criticality: 'ItemStatusCriticality' },
+         textArrangement: #TEXT_ONLY }
+  ItemStatus;
+
+  @UI.hidden: true
+  ItemStatusText;
+
+  @UI.hidden: true
+  ItemStatusCriticality;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

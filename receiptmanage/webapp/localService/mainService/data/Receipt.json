@@ -1,0 +1,42 @@
+[
+  {
+    "ReceiptUuid": "20260001-0000-4000-8000-000000000101",
+    "ReceiptNumber": "0000000001",
+    "SupplierId": "PROV001",
+    "DeliveryNote": "ALB-2026-004812",
+    "ReceiptDate": "2026-11-29",
+    "PlantId": "1000",
+    "OverallStatus": "1",
+    "TotalQuantity": "820.000",
+    "TotalUnit": "ST",
+    "TotalWeight": "1885.400",
+    "WeightUnit": "KG",
+    "SupplierName": "Avicola del Sur, S.L.",
+    "OverallStatusText": "Borrador",
+    "OverallStatusCriticality": 0,
+    "WeightPerPiece": 2.299,
+    "HasActiveEntity": false,
+    "HasDraftEntity": false,
+    "IsActiveEntity": true
+  },
+  {
+    "ReceiptUuid": "20260001-0000-4000-8000-000000000102",
+    "ReceiptNumber": "0000000002",
+    "SupplierId": "PROV002",
+    "DeliveryNote": "ALB-2026-004813",
+    "ReceiptDate": "2026-11-29",
+    "PlantId": "1000",
+    "OverallStatus": "2",
+    "TotalQuantity": "160.000",
+    "TotalUnit": "ST",
+    "TotalWeight": "702.500",
+    "WeightUnit": "KG",
+    "SupplierName": "Carnicas Guadalquivir, S.A.",
+    "OverallStatusText": "En revisión",
+    "OverallStatusCriticality": 2,
+    "WeightPerPiece": 4.391,
+    "HasActiveEntity": false,
+    "HasDraftEntity": false,
+    "IsActiveEntity": true
+  }
+]

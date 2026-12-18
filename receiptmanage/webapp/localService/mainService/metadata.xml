@@ -1,0 +1,1523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ZUI_GR_RECEIPT_O4" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Receipt" EntityType="ZUI_GR_RECEIPT_O4.Receipt">
+          <NavigationPropertyBinding Path="_Supplier" Target="Supplier"/>
+          <NavigationPropertyBinding Path="_Item" Target="Item"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Receipt"/>
+        </EntitySet>
+        <EntitySet Name="Supplier" EntityType="ZUI_GR_RECEIPT_O4.Supplier"/>
+        <EntitySet Name="Item" EntityType="ZUI_GR_RECEIPT_O4.Item">
+          <NavigationPropertyBinding Path="_Receipt" Target="Receipt"/>
+          <NavigationPropertyBinding Path="_Material" Target="Material"/>
+          <NavigationPropertyBinding Path="_DeviationReason" Target="DeviationReason"/>
+          <NavigationPropertyBinding Path="_Batch" Target="Batch"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Item"/>
+        </EntitySet>
+        <EntitySet Name="Material" EntityType="ZUI_GR_RECEIPT_O4.Material"/>
+        <EntitySet Name="DeviationReason" EntityType="ZUI_GR_RECEIPT_O4.DeviationReason"/>
+        <EntitySet Name="Batch" EntityType="ZUI_GR_RECEIPT_O4.Batch">
+          <NavigationPropertyBinding Path="_Item" Target="Item"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Batch"/>
+        </EntitySet>
+        <EntitySet Name="UnitOfMeasure" EntityType="ZUI_GR_RECEIPT_O4.UnitOfMeasure"/>
+      </EntityContainer>
+      <EntityType Name="Receipt">
+        <Key>
+          <PropertyRef Name="ReceiptUuid"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="ReceiptUuid" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="ReceiptNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SupplierId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DeliveryNote" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ReceiptDate" Type="Edm.Date"/>
+        <Property Name="PlantId" Type="Edm.String" MaxLength="4"/>
+        <Property Name="OverallStatus" Type="Edm.String" MaxLength="1" DefaultValue="1"/>
+        <Property Name="TotalQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="TotalUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="TotalWeight" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightUnit" Type="Edm.String" MaxLength="3"/>
+        <NavigationProperty Name="_Supplier" Type="ZUI_GR_RECEIPT_O4.Supplier">
+          <ReferentialConstraint Property="SupplierId" ReferencedProperty="SupplierId"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_Item" Type="Collection(ZUI_GR_RECEIPT_O4.Item)" Partner="_Receipt">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="OverallStatusText" Type="Edm.String" MaxLength="20"/>
+        <Property Name="OverallStatusCriticality" Type="Edm.Int32"/>
+        <Property Name="WeightPerPiece" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="ZUI_GR_RECEIPT_O4.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+        <Property Name="DraftMessages" Type="Collection(ZUI_GR_RECEIPT_O4.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="Supplier">
+        <Key>
+          <PropertyRef Name="SupplierId"/>
+        </Key>
+        <Property Name="SupplierId" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="2"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="Item">
+        <Key>
+          <PropertyRef Name="ItemUuid"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="ItemUuid" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="_Receipt" Type="ZUI_GR_RECEIPT_O4.Receipt" Partner="_Item">
+          <ReferentialConstraint Property="_Receipt_ReceiptUuid" ReferencedProperty="ReceiptUuid"/>
+        </NavigationProperty>
+        <Property Name="_Receipt_ReceiptUuid" Type="Edm.Guid"/>
+        <Property Name="ItemNumber" Type="Edm.String" MaxLength="4"/>
+        <Property Name="MaterialId" Type="Edm.String" MaxLength="18"/>
+        <Property Name="QtyExpected" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightExpected" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="QtyReceived" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightReceived" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="QtyDeviation" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightDeviation" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeviationPct" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="DeviationReason" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DeviationNote" Type="Edm.String" MaxLength="80"/>
+        <Property Name="ItemStatus" Type="Edm.String" MaxLength="1" DefaultValue="1"/>
+        <NavigationProperty Name="_Material" Type="ZUI_GR_RECEIPT_O4.Material">
+          <ReferentialConstraint Property="MaterialId" ReferencedProperty="MaterialId"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_DeviationReason" Type="ZUI_GR_RECEIPT_O4.DeviationReason">
+          <ReferentialConstraint Property="DeviationReason" ReferencedProperty="ReasonId"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_Batch" Type="Collection(ZUI_GR_RECEIPT_O4.Batch)" Partner="_Item">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="WeightPerUnitMin" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightPerUnitMax" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="DeviationReasonText" Type="Edm.String" MaxLength="60"/>
+        <Property Name="ItemStatusText" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ItemStatusCriticality" Type="Edm.Int32"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="ZUI_GR_RECEIPT_O4.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="ZUI_GR_RECEIPT_O4.Item"/>
+        <Property Name="DraftMessages" Type="Collection(ZUI_GR_RECEIPT_O4.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="Material">
+        <Key>
+          <PropertyRef Name="MaterialId"/>
+        </Key>
+        <Property Name="MaterialId" Type="Edm.String" MaxLength="18" Nullable="false"/>
+        <Property Name="MaterialName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="WeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="IsCatchWeight" Type="Edm.Boolean"/>
+        <Property Name="IsBatchManaged" Type="Edm.Boolean"/>
+        <Property Name="ShelfLifeDays" Type="Edm.Int32"/>
+        <Property Name="MinShelfLifePct" Type="Edm.Decimal" Precision="5" Scale="2"/>
+        <Property Name="WeightPerUnitMin" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightPerUnitMax" Type="Edm.Decimal" Precision="13" Scale="3"/>
+      </EntityType>
+      <EntityType Name="DeviationReason">
+        <Key>
+          <PropertyRef Name="ReasonId"/>
+        </Key>
+        <Property Name="ReasonId" Type="Edm.String" MaxLength="4" Nullable="false"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="60"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="Batch">
+        <Key>
+          <PropertyRef Name="BatchUuid"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="BatchUuid" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="_Item" Type="ZUI_GR_RECEIPT_O4.Item" Partner="_Batch">
+          <ReferentialConstraint Property="_Item_ItemUuid" ReferencedProperty="ItemUuid"/>
+        </NavigationProperty>
+        <Property Name="_Item_ItemUuid" Type="Edm.Guid"/>
+        <Property Name="BatchNumber" Type="Edm.String" MaxLength="12"/>
+        <Property Name="SupplierBatch" Type="Edm.String" MaxLength="20"/>
+        <Property Name="ProductionDate" Type="Edm.Date"/>
+        <Property Name="ExpiryDate" Type="Edm.Date"/>
+        <Property Name="QtyUnits" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="BaseUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="QtyWeight" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="WeightUnit" Type="Edm.String" MaxLength="3"/>
+        <Property Name="BatchStatus" Type="Edm.String" MaxLength="1" DefaultValue="1"/>
+        <Property Name="DaysToExpiry" Type="Edm.Int32"/>
+        <Property Name="ExpiryCriticality" Type="Edm.Int32"/>
+        <Property Name="BatchStatusText" Type="Edm.String" MaxLength="20"/>
+        <Property Name="BatchStatusCriticality" Type="Edm.Int32"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="ZUI_GR_RECEIPT_O4.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="ZUI_GR_RECEIPT_O4.Batch"/>
+        <Property Name="DraftMessages" Type="Collection(ZUI_GR_RECEIPT_O4.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="UnitOfMeasure">
+        <Key>
+          <PropertyRef Name="UomCode"/>
+        </Key>
+        <Property Name="UomCode" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="40"/>
+        <Property Name="UomType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="DraftAdministrativeData">
+        <Key>
+          <PropertyRef Name="DraftUUID"/>
+        </Key>
+        <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
+      </EntityType>
+      <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
+        <Property Name="code" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="target" Type="Edm.String"/>
+        <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="true"/>
+        <Property Name="transition" Type="Edm.Boolean"/>
+        <Property Name="numericSeverity" Type="Edm.Byte"/>
+        <Property Name="longtextUrl" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="postReceipt" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Item"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Item"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Batch"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Batch"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Receipt"/>
+      </Action>
+      <Action Name="acceptDeviation" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Item"/>
+        <Parameter Name="ReasonId" Type="Edm.String" MaxLength="4"/>
+        <Parameter Name="Note" Type="Edm.String" MaxLength="80"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Item"/>
+      </Action>
+      <Action Name="blockBatch" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Batch"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Batch"/>
+      </Action>
+      <Action Name="releaseBatch" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="ZUI_GR_RECEIPT_O4.Batch"/>
+        <ReturnType Type="ZUI_GR_RECEIPT_O4.Batch"/>
+      </Action>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer">
+        <Annotation Term="Common.AddressViaNavigationPath" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Entrada de mercancía"/>
+            <PropertyValue Property="TypeNamePlural" String="Entradas de mercancía"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ReceiptNumber"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SupplierName"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>ReceiptNumber</PropertyPath>
+            <PropertyPath>SupplierId</PropertyPath>
+            <PropertyPath>DeliveryNote</PropertyPath>
+            <PropertyPath>ReceiptDate</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="ReceiptNumber"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ReceiptNumber"/>
+              <PropertyValue Property="Label" String="Nº entrada"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.postReceipt"/>
+              <PropertyValue Property="Label" String="Registrar entrada"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SupplierId"/>
+              <PropertyValue Property="Label" String="Proveedor"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryNote"/>
+              <PropertyValue Property="Label" String="Albarán"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ReceiptDate"/>
+              <PropertyValue Property="Label" String="Fecha de recepción"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OverallStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="OverallStatusCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalQuantity"/>
+              <PropertyValue Property="Label" String="Total unidades"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalWeight"/>
+              <PropertyValue Property="Label" String="Peso total"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ReceiptNumber"/>
+              <PropertyValue Property="Label" String="Nº entrada"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.postReceipt"/>
+              <PropertyValue Property="Label" String="Registrar entrada"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SupplierId"/>
+              <PropertyValue Property="Label" String="Proveedor"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeliveryNote"/>
+              <PropertyValue Property="Label" String="Albarán"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ReceiptDate"/>
+              <PropertyValue Property="Label" String="Fecha de recepción"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PlantId"/>
+              <PropertyValue Property="Label" String="Centro"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="OverallStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="OverallStatusCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalQuantity"/>
+              <PropertyValue Property="Label" String="Total unidades"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalUnit"/>
+              <PropertyValue Property="Label" String="Unidad base"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TotalWeight"/>
+              <PropertyValue Property="Label" String="Peso total"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Unidad de peso"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightPerPiece"/>
+              <PropertyValue Property="Label" String="Peso medio por pieza"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="OverallStatus">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="OverallStatus"/>
+            <PropertyValue Property="Title" String="Estado"/>
+            <PropertyValue Property="Criticality" Path="OverallStatusCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="TotalQuantity">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="TotalQuantity"/>
+            <PropertyValue Property="Title" String="Total unidades"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="TotalWeight">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="TotalWeight"/>
+            <PropertyValue Property="Title" String="Peso total"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="WeightPerPiece">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="WeightPerPiece"/>
+            <PropertyValue Property="Title" String="Peso medio por pieza"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderStatus"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#OverallStatus"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderQuantity"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TotalQuantity"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderWeight"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TotalWeight"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderPerPiece"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#WeightPerPiece"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="General"/>
+              <PropertyValue Property="Label" String="Datos generales"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="Items"/>
+              <PropertyValue Property="Label" String="Posiciones"/>
+              <PropertyValue Property="Target" AnnotationPath="_Item/@UI.LineItem"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/Receipt">
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="ReceiptNumber"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="ZUI_GR_RECEIPT_O4.draftActivate"/>
+            <PropertyValue Property="EditAction" String="ZUI_GR_RECEIPT_O4.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="ZUI_GR_RECEIPT_O4.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/ReceiptUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/ReceiptNumber">
+        <Annotation Term="Common.Label" String="Nº entrada"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/SupplierId">
+        <Annotation Term="Common.Text" Path="SupplierName"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="Supplier"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="SupplierId"/>
+                  <PropertyValue Property="ValueListProperty" String="SupplierId"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="SupplierName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Proveedor"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/DeliveryNote">
+        <Annotation Term="Common.Label" String="Albarán"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/ReceiptDate">
+        <Annotation Term="Common.Label" String="Fecha de recepción"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/PlantId">
+        <Annotation Term="Common.Label" String="Centro"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/OverallStatus">
+        <Annotation Term="Common.Text" Path="OverallStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Estado"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/TotalQuantity">
+        <Annotation Term="Common.Label" String="Total unidades"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/TotalUnit">
+        <Annotation Term="Common.Label" String="Unidad base"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/TotalWeight">
+        <Annotation Term="Common.Label" String="Peso total"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/WeightUnit">
+        <Annotation Term="Common.Label" String="Unidad de peso"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/SupplierName">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/OverallStatusText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/OverallStatusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/WeightPerPiece">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Peso medio por pieza"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Receipt/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.postReceipt(ZUI_GR_RECEIPT_O4.Receipt)">
+        <Annotation Term="Core.OperationAvailable">
+          <Ne>
+            <Path>in/OverallStatus</Path>
+            <String>3</String>
+          </Ne>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/Supplier">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Supplier/SupplierId">
+        <Annotation Term="Common.Text" Path="SupplierName"/>
+        <Annotation Term="Common.Label" String="Proveedor"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Supplier/SupplierName">
+        <Annotation Term="Common.Label" String="Nombre"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Posición"/>
+            <PropertyValue Property="TypeNamePlural" String="Posiciones"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ItemNumber"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="MaterialName"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemNumber"/>
+              <PropertyValue Property="Label" String="Pos."/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.acceptDeviation"/>
+              <PropertyValue Property="Label" String="Aceptar desviación"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialId"/>
+              <PropertyValue Property="Label" String="Material"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QtyReceived"/>
+              <PropertyValue Property="Label" String="Uds. recibidas"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BaseUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightReceived"/>
+              <PropertyValue Property="Label" String="Peso recibido"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DeviationPct"/>
+              <PropertyValue Property="Label" String="Desviación %"/>
+              <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemNumber"/>
+              <PropertyValue Property="Label" String="Posición"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.acceptDeviation"/>
+              <PropertyValue Property="Label" String="Aceptar desviación"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="MaterialId"/>
+              <PropertyValue Property="Label" String="Material"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BaseUnit"/>
+              <PropertyValue Property="Label" String="Unidad base"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Unidad de peso"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ItemStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="DeliveryNote">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="QtyExpected"/>
+                  <PropertyValue Property="Label" String="Unidades"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="WeightExpected"/>
+                  <PropertyValue Property="Label" String="Peso"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Scale">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="QtyReceived"/>
+                  <PropertyValue Property="Label" String="Unidades"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="WeightReceived"/>
+                  <PropertyValue Property="Label" String="Peso"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Deviation">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="QtyDeviation"/>
+                  <PropertyValue Property="Label" String="Unidades"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="WeightDeviation"/>
+                  <PropertyValue Property="Label" String="Peso"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DeviationPct"/>
+                  <PropertyValue Property="Label" String="%"/>
+                  <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DeviationReason"/>
+                  <PropertyValue Property="Label" String="Motivo"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="DeviationNote"/>
+                  <PropertyValue Property="Label" String="Observación"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="ItemStatus">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="ItemStatus"/>
+            <PropertyValue Property="Title" String="Estado"/>
+            <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="DeviationPct">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="DeviationPct"/>
+            <PropertyValue Property="Title" String="Desviación %"/>
+            <PropertyValue Property="Criticality" Path="ItemStatusCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderStatus"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#ItemStatus"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderDeviation"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#DeviationPct"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="General"/>
+              <PropertyValue Property="Label" String="Datos de la posición"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+            <Record Type="UI.CollectionFacet">
+              <PropertyValue Property="ID" String="Quantities"/>
+              <PropertyValue Property="Label" String="Cantidades"/>
+              <PropertyValue Property="Facets">
+                <Collection>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="ID" String="DeliveryNote"/>
+                    <PropertyValue Property="Label" String="Albarán"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#DeliveryNote"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="ID" String="Scale"/>
+                    <PropertyValue Property="Label" String="Báscula"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Scale"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="ID" String="Deviation"/>
+                    <PropertyValue Property="Label" String="Desviación"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Deviation"/>
+                  </Record>
+                </Collection>
+              </PropertyValue>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="Batches"/>
+              <PropertyValue Property="Label" String="Lotes"/>
+              <PropertyValue Property="Target" AnnotationPath="_Batch/@UI.PresentationVariant#ByExpiry"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="Quantities">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceProperties">
+              <Collection>
+                <PropertyPath>QtyExpected</PropertyPath>
+                <PropertyPath>WeightExpected</PropertyPath>
+                <PropertyPath>QtyReceived</PropertyPath>
+                <PropertyPath>WeightReceived</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>QtyDeviation</String>
+                <String>WeightDeviation</String>
+                <String>DeviationPct</String>
+                <String>ItemStatus</String>
+                <String>ItemStatusText</String>
+                <String>ItemStatusCriticality</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/Item">
+        <Annotation Term="Common.SideEffects" Qualifier="Quantities">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceProperties">
+              <Collection>
+                <PropertyPath>QtyExpected</PropertyPath>
+                <PropertyPath>WeightExpected</PropertyPath>
+                <PropertyPath>QtyReceived</PropertyPath>
+                <PropertyPath>WeightReceived</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>QtyDeviation</String>
+                <String>WeightDeviation</String>
+                <String>DeviationPct</String>
+                <String>ItemStatus</String>
+                <String>ItemStatusText</String>
+                <String>ItemStatusCriticality</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.DraftNode">
+          <Record Type="Common.DraftNodeType">
+            <PropertyValue Property="PreparationAction" String="ZUI_GR_RECEIPT_O4.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/ItemUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/_Receipt">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/_Receipt_ReceiptUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/ItemNumber">
+        <Annotation Term="Common.Label" String="Posición"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/MaterialId">
+        <Annotation Term="Common.Text" Path="MaterialName"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="Material"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="MaterialId"/>
+                  <PropertyValue Property="ValueListProperty" String="MaterialId"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="MaterialName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Material"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/QtyExpected">
+        <Annotation Term="Common.Label" String="Unidades albarán"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightExpected">
+        <Annotation Term="Common.Label" String="Peso albarán"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/QtyReceived">
+        <Annotation Term="Common.Label" String="Unidades recibidas"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightReceived">
+        <Annotation Term="Common.Label" String="Peso recibido"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/BaseUnit">
+        <Annotation Term="Common.Label" String="Unidad base"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightUnit">
+        <Annotation Term="Common.Label" String="Unidad de peso"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/QtyDeviation">
+        <Annotation Term="Common.Label" String="Desviación unidades"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightDeviation">
+        <Annotation Term="Common.Label" String="Desviación peso"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DeviationPct">
+        <Annotation Term="Common.Label" String="Desviación %"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DeviationReason">
+        <Annotation Term="Common.Text" Path="DeviationReasonText"/>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="DeviationReason"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="DeviationReason"/>
+                  <PropertyValue Property="ValueListProperty" String="ReasonId"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Motivo"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DeviationNote">
+        <Annotation Term="Common.Label" String="Observación"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/ItemStatus">
+        <Annotation Term="Common.Text" Path="ItemStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Estado"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/MaterialName">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightPerUnitMin">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/WeightPerUnitMax">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DeviationReasonText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/ItemStatusText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/ItemStatusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Item/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.acceptDeviation(ZUI_GR_RECEIPT_O4.Item)">
+        <Annotation Term="Core.OperationAvailable">
+          <Eq>
+            <Path>in/ItemStatus</Path>
+            <String>2</String>
+          </Eq>
+        </Annotation>
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>in/ItemStatus</String>
+                <String>in/ItemStatusText</String>
+                <String>in/ItemStatusCriticality</String>
+                <String>in/DeviationReason</String>
+                <String>in/DeviationNote</String>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetEntities">
+              <Collection>
+                <NavigationPropertyPath>in/_Receipt</NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.acceptDeviation(ZUI_GR_RECEIPT_O4.Item)/ReasonId">
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="DeviationReason"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="ReasonId"/>
+                  <PropertyValue Property="ValueListProperty" String="ReasonId"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Motivo"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.acceptDeviation(ZUI_GR_RECEIPT_O4.Item)/Note">
+        <Annotation Term="Common.Label" String="Observación"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/Material">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Material/MaterialId">
+        <Annotation Term="Common.Text" Path="MaterialName"/>
+        <Annotation Term="Common.Label" String="Material"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Material/MaterialName">
+        <Annotation Term="Common.Label" String="Descripción"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/DeviationReason">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DeviationReason/ReasonId">
+        <Annotation Term="Common.Text" Path="Description">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Motivo"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DeviationReason/Description">
+        <Annotation Term="Common.Label" String="Descripción"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Lote"/>
+            <PropertyValue Property="TypeNamePlural" String="Lotes"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="BatchNumber"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SupplierBatch"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant" Qualifier="ByExpiry">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="ExpiryDate"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BatchNumber"/>
+              <PropertyValue Property="Label" String="Lote interno"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.blockBatch"/>
+              <PropertyValue Property="Label" String="Bloquear lote"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.releaseBatch"/>
+              <PropertyValue Property="Label" String="Liberar lote"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SupplierBatch"/>
+              <PropertyValue Property="Label" String="Lote proveedor"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ProductionDate"/>
+              <PropertyValue Property="Label" String="Fabricación"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ExpiryDate"/>
+              <PropertyValue Property="Label" String="Caducidad"/>
+              <PropertyValue Property="Criticality" Path="ExpiryCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QtyUnits"/>
+              <PropertyValue Property="Label" String="Unidades"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BaseUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QtyWeight"/>
+              <PropertyValue Property="Label" String="Peso"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Un."/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BatchStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="BatchStatusCriticality"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BatchNumber"/>
+              <PropertyValue Property="Label" String="Lote interno"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.blockBatch"/>
+              <PropertyValue Property="Label" String="Bloquear lote"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Action" String="ZUI_GR_RECEIPT_O4.releaseBatch"/>
+              <PropertyValue Property="Label" String="Liberar lote"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="SupplierBatch"/>
+              <PropertyValue Property="Label" String="Lote proveedor"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ProductionDate"/>
+              <PropertyValue Property="Label" String="Fabricación"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ExpiryDate"/>
+              <PropertyValue Property="Label" String="Caducidad"/>
+              <PropertyValue Property="Criticality" Path="ExpiryCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="DaysToExpiry"/>
+              <PropertyValue Property="Label" String="Días hasta caducidad"/>
+              <PropertyValue Property="Criticality" Path="ExpiryCriticality"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QtyUnits"/>
+              <PropertyValue Property="Label" String="Unidades"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BaseUnit"/>
+              <PropertyValue Property="Label" String="Unidad base"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="QtyWeight"/>
+              <PropertyValue Property="Label" String="Peso"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="WeightUnit"/>
+              <PropertyValue Property="Label" String="Unidad de peso"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="BatchStatus"/>
+              <PropertyValue Property="Label" String="Estado"/>
+              <PropertyValue Property="Criticality" Path="BatchStatusCriticality"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="BatchStatus">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="BatchStatus"/>
+            <PropertyValue Property="Title" String="Estado"/>
+            <PropertyValue Property="Criticality" Path="BatchStatusCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="DaysToExpiry">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Value" Path="DaysToExpiry"/>
+            <PropertyValue Property="Title" String="Días hasta caducidad"/>
+            <PropertyValue Property="Criticality" Path="ExpiryCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderStatus"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#BatchStatus"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderExpiry"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#DaysToExpiry"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="General"/>
+              <PropertyValue Property="Label" String="Datos del lote"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/Batch">
+        <Annotation Term="UI.PresentationVariant" Qualifier="ByExpiry">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="ExpiryDate"/>
+                  <PropertyValue Property="Descending" Bool="false"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.DraftNode">
+          <Record Type="Common.DraftNodeType">
+            <PropertyValue Property="PreparationAction" String="ZUI_GR_RECEIPT_O4.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BatchUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/_Item">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/_Item_ItemUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BatchNumber">
+        <Annotation Term="Common.Label" String="Lote interno"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/SupplierBatch">
+        <Annotation Term="Common.Label" String="Lote proveedor"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/ProductionDate">
+        <Annotation Term="Common.Label" String="Fabricación"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/ExpiryDate">
+        <Annotation Term="Common.Label" String="Caducidad"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/QtyUnits">
+        <Annotation Term="Common.Label" String="Unidades"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BaseUnit">
+        <Annotation Term="Common.Label" String="Unidad base"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/QtyWeight">
+        <Annotation Term="Common.Label" String="Peso"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/WeightUnit">
+        <Annotation Term="Common.Label" String="Unidad de peso"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BatchStatus">
+        <Annotation Term="Common.Text" Path="BatchStatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Estado"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/DaysToExpiry">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Días hasta caducidad"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/ExpiryCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BatchStatusText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/BatchStatusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.Batch/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.blockBatch(ZUI_GR_RECEIPT_O4.Batch)">
+        <Annotation Term="Core.OperationAvailable">
+          <Ne>
+            <Path>in/BatchStatus</Path>
+            <String>2</String>
+          </Ne>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.releaseBatch(ZUI_GR_RECEIPT_O4.Batch)">
+        <Annotation Term="Core.OperationAvailable">
+          <Ne>
+            <Path>in/BatchStatus</Path>
+            <String>1</String>
+          </Ne>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.EntityContainer/UnitOfMeasure">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData">
+        <Annotation Term="Common.Label" String="Draft_DraftAdministrativeData"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/DraftUUID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Draft_DraftUUID"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/CreationDateTime">
+        <Annotation Term="Common.Label" String="Draft_CreationDateTime"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/CreatedByUser">
+        <Annotation Term="Common.Label" String="Draft_CreatedByUser"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/DraftIsCreatedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Draft_DraftIsCreatedByMe"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/LastChangeDateTime">
+        <Annotation Term="Common.Label" String="Draft_LastChangeDateTime"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/LastChangedByUser">
+        <Annotation Term="Common.Label" String="Draft_LastChangedByUser"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/InProcessByUser">
+        <Annotation Term="Common.Label" String="Draft_InProcessByUser"/>
+      </Annotations>
+      <Annotations Target="ZUI_GR_RECEIPT_O4.DraftAdministrativeData/DraftIsProcessedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="Draft_DraftIsProcessedByMe"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

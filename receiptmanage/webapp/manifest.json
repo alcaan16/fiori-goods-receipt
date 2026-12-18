@@ -1,0 +1,254 @@
+{
+  "_version": "1.28.0",
+  "sap.app": {
+    "id": "zgr.receiptmanage",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap-ux/fiori-elements-writer:lrop",
+      "version": "3.1.102"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_gr_receipt_o4/srvd/sap/zui_gr_receipt_o4/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zgr.receiptmanage.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ReceiptList",
+          "target": [
+            "ReceiptList"
+          ]
+        },
+        {
+          "pattern": "Receipt({key}):?query:",
+          "name": "ReceiptObjectPage",
+          "target": [
+            "ReceiptList",
+            "ReceiptObjectPage"
+          ]
+        },
+        {
+          "pattern": "Receipt({key})/_Item({key2}):?query:",
+          "name": "ItemObjectPage",
+          "target": [
+            "ReceiptList",
+            "ReceiptObjectPage",
+            "ItemObjectPage"
+          ]
+        },
+        {
+          "pattern": "Receipt({key})/_Item({key2})/_Batch({key3}):?query:",
+          "name": "BatchObjectPage",
+          "target": [
+            "BatchObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "ReceiptList": {
+          "type": "Component",
+          "id": "ReceiptList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "Receipt",
+              "variantManagement": "Page",
+              "navigation": {
+                "Receipt": {
+                  "detail": {
+                    "route": "ReceiptObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              },
+              "initialLoad": "Enabled"
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "ReceiptObjectPage": {
+          "type": "Component",
+          "id": "ReceiptObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "entitySet": "Receipt",
+              "navigation": {
+                "_Item": {
+                  "detail": {
+                    "route": "ItemObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "_Item/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "columns": {
+                    "WeightPerPiece": {
+                      "header": "{i18n>weightPerPieceColumn}",
+                      "template": "zgr.receiptmanage.ext.fragment.WeightPerPiece",
+                      "position": {
+                        "anchor": "DataField::WeightUnit",
+                        "placement": "After"
+                      },
+                      "horizontalAlign": "End",
+                      "width": "7rem"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/Receipt({key})"
+        },
+        "ItemObjectPage": {
+          "type": "Component",
+          "id": "ItemObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Batch": {
+                  "detail": {
+                    "route": "BatchObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/Receipt/_Item"
+            }
+          },
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/Receipt({key})/_Item({key2})"
+        },
+        "BatchObjectPage": {
+          "type": "Component",
+          "id": "BatchObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/Receipt({key})/_Item({key2})/_Batch({key3})",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Receipt/_Item/_Batch"
+            }
+          }
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

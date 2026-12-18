@@ -1,0 +1,23 @@
+<!-- WeightPerPiece.fragment.xml · V1.1. Columna kg/pieza de la tabla de posiciones (modelo de programacion flexible).
+     Avisa mientras se teclea en borrador si el peso medio por pieza se sale del
+     rango del material. targetType 'any': el formatter recibe el valor en bruto
+     del modelo ("702.500") y no el ya formateado en espanol ("702,500").
+     La regla de verdad sigue en el backend
+     (validateWeightPlausibility); esta columna solo la ensena antes de guardar. -->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+    <ObjectStatus
+        core:require="{ handler: 'zgr/receiptmanage/ext/fragment/WeightPerPiece' }"
+        text="{
+            parts: [ { path: 'WeightReceived', targetType: 'any' }, { path: 'QtyReceived', targetType: 'any' } ],
+            formatter: 'handler.formatText'
+        }"
+        state="{
+            parts: [
+                { path: 'WeightReceived', targetType: 'any' },
+                { path: 'QtyReceived', targetType: 'any' },
+                { path: 'WeightPerUnitMin', targetType: 'any' },
+                { path: 'WeightPerUnitMax', targetType: 'any' }
+            ],
+            formatter: 'handler.formatState'
+        }" />
+</core:FragmentDefinition>

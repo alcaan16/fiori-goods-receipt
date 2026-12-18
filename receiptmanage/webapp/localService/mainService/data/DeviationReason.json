@@ -1,0 +1,27 @@
+[
+  {
+    "ReasonId": "R001",
+    "Description": "Rotura o merma en transporte",
+    "IsActive": true
+  },
+  {
+    "ReasonId": "R002",
+    "Description": "Diferencia de peso en bascula",
+    "IsActive": true
+  },
+  {
+    "ReasonId": "R003",
+    "Description": "Temperatura fuera de rango",
+    "IsActive": true
+  },
+  {
+    "ReasonId": "R004",
+    "Description": "Diferencia de conteo de unidades",
+    "IsActive": true
+  },
+  {
+    "ReasonId": "R005",
+    "Description": "Documento de entrada incorrecto",
+    "IsActive": true
+  }
+]

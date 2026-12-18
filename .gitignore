@@ -1,0 +1,15 @@
+# fiori-goods-receipt · .gitignore V1.1
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
+# Exportaciones en bruto del servicio: al repo solo van los datos ya separados
+export/
+# Configuracion local de npm (puede llevar tokens); las versiones las fija package-lock.json
+.npmrc
+# Service keys de SAP BTP: se guardan fuera del repositorio
+*service-key*.json
+*service_key*.json
+*servicekey*.json

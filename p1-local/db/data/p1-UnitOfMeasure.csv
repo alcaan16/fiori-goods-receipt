@@ -1,0 +1,6 @@
+UomCode;Description;UomType;IsActive
+ST;Unidades / piezas;C;true
+CAJ;Cajas;C;true
+PAL;Palets;C;true
+KG;Kilogramos;P;true
+G;Gramos;P;true

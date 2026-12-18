@@ -1,0 +1,6 @@
+ReasonId;Description;IsActive
+R001;Rotura o merma en transporte;true
+R002;Diferencia de peso en bascula;true
+R003;Temperatura fuera de rango;true
+R004;Diferencia de conteo de unidades;true
+R005;Documento de entrada incorrecto;true

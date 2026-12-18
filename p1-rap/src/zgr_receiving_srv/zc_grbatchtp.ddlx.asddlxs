@@ -1,0 +1,104 @@
+@Metadata.layer: #CORE
+
+// Lotes de la posicion ordenados por caducidad: el que caduca antes, arriba.
+// Es una ordenacion de pantalla; P1 no implementa rotacion FEFO.
+@UI: {
+  headerInfo: {
+    typeName: 'Lote',
+    typeNamePlural: 'Lotes',
+    title:       { type: #STANDARD, value: 'BatchNumber' },
+    description: { type: #STANDARD, value: 'SupplierBatch' }
+  },
+  presentationVariant: [ {
+    qualifier:      'ByExpiry',
+    sortOrder:      [ { by: 'ExpiryDate', direction: #ASC } ],
+    visualizations: [ { type: #AS_LINEITEM } ]
+  } ]
+}
+annotate entity ZC_GRBatchTP with
+{
+  @UI.facet: [
+    { id: 'HeaderStatus', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'BatchStatus',  position: 10 },
+    { id: 'HeaderExpiry', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'DaysToExpiry', position: 20 },
+    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Datos del lote', position: 10 }
+  ]
+
+  @UI.hidden: true
+  BatchUuid;
+  @UI.hidden: true
+  ItemUuid;
+  @UI.hidden: true
+  ReceiptUuid;
+
+  @UI: { lineItem:       [ { position: 10, label: 'Lote interno' },
+                           { type: #FOR_ACTION, dataAction: 'blockBatch',
+                             label: 'Bloquear lote' },
+                           { type: #FOR_ACTION, dataAction: 'releaseBatch',
+                             label: 'Liberar lote' } ],
+         identification: [ { position: 10, label: 'Lote interno' },
+                           { type: #FOR_ACTION, dataAction: 'blockBatch',
+                             label: 'Bloquear lote' },
+                           { type: #FOR_ACTION, dataAction: 'releaseBatch',
+                             label: 'Liberar lote' } ] }
+  BatchNumber;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Lote proveedor' } ],
+         identification: [ { position: 20, label: 'Lote proveedor' } ] }
+  SupplierBatch;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Fabricación' } ],
+         identification: [ { position: 30, label: 'Fabricación' } ] }
+  ProductionDate;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Caducidad',
+                             criticality: 'ExpiryCriticality' } ],
+         identification: [ { position: 40, label: 'Caducidad',
+                             criticality: 'ExpiryCriticality' } ] }
+  ExpiryDate;
+
+  @UI: { identification: [ { position: 45, label: 'Días hasta caducidad',
+                             criticality: 'ExpiryCriticality' } ],
+         dataPoint:      { qualifier: 'DaysToExpiry', title: 'Días hasta caducidad',
+                           criticality: 'ExpiryCriticality' } }
+  DaysToExpiry;
+
+  @UI.hidden: true
+  ExpiryCriticality;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Unidades' } ],
+         identification: [ { position: 50, label: 'Unidades' } ] }
+  QtyUnits;
+
+  @UI: { lineItem:       [ { position: 55, label: 'Un.' } ],
+         identification: [ { position: 55, label: 'Unidad base' } ] }
+  BaseUnit;
+
+  @UI: { lineItem:       [ { position: 60, label: 'Peso' } ],
+         identification: [ { position: 60, label: 'Peso' } ] }
+  QtyWeight;
+
+  @UI: { lineItem:       [ { position: 65, label: 'Un.' } ],
+         identification: [ { position: 65, label: 'Unidad de peso' } ] }
+  WeightUnit;
+
+  @UI: { lineItem:        [ { position: 70, label: 'Estado',
+                              criticality: 'BatchStatusCriticality' } ],
+         identification:  [ { position: 70, label: 'Estado',
+                              criticality: 'BatchStatusCriticality' } ],
+         dataPoint:       { qualifier: 'BatchStatus', title: 'Estado',
+                            criticality: 'BatchStatusCriticality' },
+         textArrangement: #TEXT_ONLY }
+  BatchStatus;
+
+  @UI.hidden: true
+  BatchStatusText;
+
+  @UI.hidden: true
+  BatchStatusCriticality;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

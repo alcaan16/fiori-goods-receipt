@@ -1,0 +1,5 @@
+MaterialId;MaterialName;BaseUnit;WeightUnit;IsCatchWeight;IsBatchManaged;ShelfLifeDays;MinShelfLifePct;WeightPerUnitMin;WeightPerUnitMax
+MAT001;Pollo entero fresco;ST;KG;true;true;8;60;1.100;1.900
+MAT002;Pechuga de pavo fresca;ST;KG;true;true;10;60;2.000;3.200
+MAT003;Panceta de cerdo;ST;KG;true;true;12;55;3.500;5.500
+MAT004;Bandeja muslo de pollo 1 kg;ST;KG;false;true;7;70;1.000;1.000

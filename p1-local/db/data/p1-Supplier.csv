@@ -1,0 +1,5 @@
+SupplierId;SupplierName;Country;IsActive
+PROV001;Avicola del Sur, S.L.;ES;true
+PROV002;Carnicas Guadalquivir, S.A.;ES;true
+PROV003;Pavos de Castilla, S.L.;ES;true
+PROV004;Distribuciones Baja Ribera;ES;false

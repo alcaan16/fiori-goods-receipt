@@ -1,0 +1,32 @@
+[
+  {
+    "UomCode": "CAJ",
+    "Description": "Cajas",
+    "UomType": "C",
+    "IsActive": true
+  },
+  {
+    "UomCode": "G",
+    "Description": "Gramos",
+    "UomType": "P",
+    "IsActive": true
+  },
+  {
+    "UomCode": "KG",
+    "Description": "Kilogramos",
+    "UomType": "P",
+    "IsActive": true
+  },
+  {
+    "UomCode": "PAL",
+    "Description": "Palets",
+    "UomType": "C",
+    "IsActive": true
+  },
+  {
+    "UomCode": "ST",
+    "Description": "Unidades / piezas",
+    "UomType": "C",
+    "IsActive": true
+  }
+]
